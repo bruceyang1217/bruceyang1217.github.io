@@ -29,9 +29,9 @@ window.SITE_CONTENT = {
 
     // Biography paragraphs. Simple inline HTML (<a>, <strong>, <em>) is allowed.
     bio: [
-      "I am a master's student in <strong>Electrical and Computer Engineering</strong> at <a href=\"https://www.northeastern.edu/\">Northeastern University</a>'s College of Engineering, concentrating in <strong>Machine Learning</strong> (expected May 2027). I received my B.Eng. in Electronic Information Engineering from Nanchang Hangkong University.",
-      "My interests lie in <strong>machine learning and deep learning</strong>, <strong>computer vision</strong>, <strong>robot learning and reinforcement learning</strong>, <strong>visual SLAM and autonomous systems</strong>, and <strong>graph neural networks</strong>. I enjoy both sides of the work: understanding why a method works, and building systems that make it run reliably in practice.",
-      "I am looking for research opportunities and PhD positions, as well as machine learning engineering roles. Feel free to reach out by email."
+      "I am a master's student in Electrical and Computer Engineering at <a href=\"https://www.northeastern.edu/\">Northeastern University</a>, concentrating in machine learning, and expect to graduate in May 2027. I received my B.Eng. in Electronic Information Engineering from Nanchang Hangkong University in 2025.",
+      "My interests are in machine learning for perception and autonomous systems: computer vision, visual SLAM and state estimation, robot learning and reinforcement learning, and graph neural networks. My projects so far include a reproduction of a deep visual SLAM system, IMU/GPS dead reckoning, defect segmentation with SAM2, and graph-based schematic generation from circuit netlists.",
+      "I am looking for research positions and PhD opportunities, as well as machine learning engineering roles. Please feel free to contact me by email."
     ]
   },
 
@@ -55,13 +55,14 @@ window.SITE_CONTENT = {
 
   /* ---------- Research interests ---------- */
   researchIntro:
-    "I am broadly interested in how learning-based methods can help machines perceive and act in the physical world. Current topics include:",
+    "I am interested in methods that let machines perceive, localize, and act reliably in the physical world. Topics I am currently studying:",
   researchInterests: [
-    { title: "Machine Learning and Deep Learning", text: "Representation learning and the practical training and evaluation of deep models." },
-    { title: "Computer Vision", text: "Segmentation, recognition, and geometric vision from images and video." },
-    { title: "Robot Learning and Reinforcement Learning", text: "Learning control and decision-making policies from interaction and demonstration." },
-    { title: "Visual SLAM and Autonomous Systems", text: "Camera-based localization and mapping, sensor fusion, and state estimation for mobile platforms." },
-    { title: "Graph Neural Networks", text: "Learning on structured, relational data such as circuits and scene graphs." }
+    // Optional `text` adds a short note after the title.
+    { title: "Machine learning and deep learning" },
+    { title: "Computer vision" },
+    { title: "Robot learning and reinforcement learning" },
+    { title: "Visual SLAM and autonomous systems" },
+    { title: "Graph neural networks" }
   ],
 
   /* ---------- Publications ----------
@@ -148,7 +149,7 @@ window.SITE_CONTENT = {
       thumbnail: "assets/projects/sam2-defect.svg",
       thumbnailAlt: "Illustration of an image patch with a segmented defect mask",
       description:
-        "Team project on a three-stage defect segmentation pipeline (PUAD anomaly heatmaps → point and box prompts → zero-shot SAM2 Hiera-L) on MVTec AD. I implemented the SAM2 inference stage in PyTorch with CUDA bfloat16 autocast and the unsupervised defect classification (K-Means on ResNet-50 features of masked regions). The pipeline improved mIoU from 0.42 to 0.89 and reduced HD95 from 45 to 3.5 px versus a ResNet-18 baseline; clustering reached NMI 0.90 and ARI 0.95.",
+        "A team project on defect segmentation for MVTec AD using a three-stage pipeline: PUAD anomaly heatmaps, heatmap-derived point and box prompts, and zero-shot SAM2 (Hiera-L). I implemented the SAM2 inference stage in PyTorch and the unsupervised defect classification, which clusters ResNet-50 features of masked regions with K-Means. Against a ResNet-18 baseline, the pipeline improved mIoU from 0.42 to 0.89 and reduced HD95 from 45 to 3.5 px; clustering reached NMI 0.90 and ARI 0.95.",
       tags: ["Computer Vision", "Segmentation", "SAM2", "PyTorch"],
       links: { github: "https://github.com/bruceyang1217/Automated-Pipeline-for-Identifying-Defects", report: "", demo: "" },
       show: true

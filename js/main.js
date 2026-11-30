@@ -25,6 +25,10 @@
   meta.appendChild(has(c.profile.universityUrl) ? S.link(c.profile.university, c.profile.universityUrl) : document.createTextNode(c.profile.university));
   meta.appendChild(el("br"));
   meta.appendChild(document.createTextNode(c.profile.location));
+  if (has(c.links.email)) {
+    meta.appendChild(el("br"));
+    meta.appendChild(document.createTextNode("Email: " + c.links.email.replace("@", " [at] ")));
+  }
 
   var bio = document.getElementById("bio");
   (c.profile.bio || []).forEach(function (p) { bio.appendChild(el("p", { html: p })); });
@@ -40,10 +44,7 @@
     if (i) contact.appendChild(el("span", { className: "sep", "aria-hidden": "true", text: "/" }));
     contact.appendChild(a);
   });
-  if (has(c.links.email)) {
-    contact.appendChild(el("br"));
-    contact.appendChild(el("span", { className: "email-text", text: c.links.email.replace("@", " [at] ") }));
-  }
+
 
   /* ----- News ----- */
   var news = (c.news || []).filter(function (n) { return visible(n) && has(n.date) && has(n.text); });
@@ -64,7 +65,7 @@
   document.getElementById("research-intro").textContent = c.researchIntro || "";
   var il = document.getElementById("interest-list");
   (c.researchInterests || []).forEach(function (r) {
-    il.appendChild(el("li", null, [el("strong", { text: r.title }), has(r.text) ? document.createTextNode(" — " + r.text) : null]));
+    il.appendChild(el("li", null, [document.createTextNode(r.title), has(r.text) ? el("span", { className: "muted", text: ": " + r.text }) : null]));
   });
 
   /* ----- Publications (hidden when empty) ----- */
@@ -102,10 +103,9 @@
     }
     var titleNode = p.detail ? S.link(p.title, "project.html?id=" + encodeURIComponent(p.id)) : document.createTextNode(p.title);
     prl.appendChild(entry(p.thumbnail, p.thumbnailAlt || p.title, [
-      el("p", { className: "entry-type type-" + (p.type || "project"), text: S.TYPE_LABELS[p.type] || S.TYPE_LABELS.project }),
       el("h3", { className: "entry-title" }, [titleNode]),
+      S.projectMeta(p),
       el("p", { className: "entry-desc", html: p.description || "" }),
-      S.tagList(p.tags),
       row
     ], p.detail ? "project.html?id=" + encodeURIComponent(p.id) : null));
   });

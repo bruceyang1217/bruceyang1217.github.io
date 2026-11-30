@@ -5,10 +5,10 @@
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   var TYPE_LABELS = {
-    research: "Original Research",
-    reproduction: "Reproduction Study",
-    course: "Course Project",
-    thesis: "Undergraduate Thesis",
+    research: "Original research",
+    reproduction: "Reproduction study",
+    course: "Course project",
+    thesis: "Undergraduate thesis",
     project: "Project"
   };
 
@@ -102,6 +102,14 @@
     return ul;
   }
 
+  /* "Course project · Visual SLAM, Deep Learning" — a plain metadata line */
+  function projectMeta(p) {
+    var node = el("p", { className: "entry-meta" });
+    node.appendChild(el("span", { className: "kind", text: TYPE_LABELS[p.type] || TYPE_LABELS.project }));
+    if (p.tags && p.tags.length) node.appendChild(document.createTextNode(" · " + p.tags.join(", ")));
+    return node;
+  }
+
   function setName(name) {
     document.querySelectorAll('[data-field="name"]').forEach(function (n) { n.textContent = name; });
   }
@@ -129,6 +137,6 @@
   window.Site = {
     TYPE_LABELS: TYPE_LABELS,
     has: has, visible: visible, el: el, link: link, linkRow: linkRow,
-    formatDate: formatDate, tagList: tagList, setName: setName, renderFooter: renderFooter
+    formatDate: formatDate, tagList: tagList, projectMeta: projectMeta, setName: setName, renderFooter: renderFooter
   };
 })();

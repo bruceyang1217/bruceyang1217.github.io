@@ -30,9 +30,8 @@
 
   var d = p.detail;
   root.appendChild(el("header", { className: "detail-header" }, [
-    el("p", { className: "entry-type type-" + (p.type || "project"), text: S.TYPE_LABELS[p.type] || S.TYPE_LABELS.project }),
     el("h1", { text: p.title }),
-    S.tagList(p.tags),
+    S.projectMeta(p),
     S.linkRow(p.links, ["github", "report", "demo"])
   ]));
 
