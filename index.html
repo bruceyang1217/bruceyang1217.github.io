@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boyu Yang · M.S. ECE, Northeastern University</title>
+  <meta name="description" content="Boyu Yang is an M.S. student in Electrical and Computer Engineering (Machine Learning) at Northeastern University, interested in computer vision, robot learning, visual SLAM, and graph neural networks.">
+  <meta name="author" content="Boyu Yang">
+  <meta name="keywords" content="Boyu Yang, Northeastern University, machine learning, computer vision, robot learning, reinforcement learning, visual SLAM, graph neural networks">
+  <meta name="theme-color" content="#fcfcfa">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Boyu Yang · Machine Learning, Computer Vision, Robot Learning">
+  <meta property="og:description" content="M.S. student in Electrical and Computer Engineering (Machine Learning) at Northeastern University.">
+  <meta property="og:image" content="https://bruceyang1217.github.io/assets/images/og-image.png">
+  <meta property="og:url" content="https://bruceyang1217.github.io/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="#about" data-field="name">Boyu Yang</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#research">Research</a></li>
+          <li data-nav="publications" hidden><a href="#publications">Publications</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#cv">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- About -->
+    <section id="about" class="section about" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="visually-hidden">About</h2>
+      <div class="about-grid">
+        <img class="profile-photo" id="profile-photo" src="assets/images/profile-placeholder.svg" alt="Profile photo" width="200" height="200">
+        <div class="about-text">
+          <h1 class="person-name" data-field="name">Boyu Yang</h1>
+          <p class="person-meta" id="person-meta"></p>
+          <div id="bio"></div>
+          <p class="contact-links" id="contact-links"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <ul class="news-list" id="news-list"></ul>
+    </section>
+
+    <section id="research" class="section" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research Interests</h2>
+      <p id="research-intro"></p>
+      <ul class="interest-list" id="interest-list"></ul>
+    </section>
+
+    <section id="publications" class="section" aria-labelledby="publications-heading" hidden>
+      <h2 id="publications-heading">Publications</h2>
+      <div class="entry-list" id="publication-list"></div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Selected Projects</h2>
+      <p class="section-note">Each project is labeled by type (e.g., course project or reproduction study). These are not peer-reviewed publications.</p>
+      <div class="entry-list" id="project-list"></div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      <ul class="timeline" id="education-list"></ul>
+      <div id="experience-block" hidden>
+        <h3 class="subheading">Research &amp; Professional Experience</h3>
+        <ul class="timeline" id="experience-list"></ul>
+      </div>
+    </section>
+
+    <section id="cv" class="section" aria-labelledby="cv-heading">
+      <h2 id="cv-heading">CV</h2>
+      <p id="cv-links"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-links" id="footer-links"></p>
+      <p class="footer-meta">&copy; <span id="footer-year"></span> <span data-field="name">Boyu Yang</span> · Last updated <time id="last-updated"></time></p>
+    </div>
+  </footer>
+
+  <noscript><p class="container">This site renders its content with JavaScript. Please enable JavaScript, or view the <a href="assets/docs/Boyu_Yang_CV.pdf">CV (PDF)</a>.</p></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
